@@ -1,4 +1,6 @@
 include <BOSL2/std.scad>
+include <BOSL2/attachments.scad>
+
 include <params.scad>
 use <utils.scad>
 
@@ -41,6 +43,35 @@ module staff_grip(
     }
 }
 
+// @build components/one_piece_grip.stl
+module one_piece_staff_grip(
+    min_wall_thickness=5,
+    od=STAFF_GRIP_OD,
+    id=INCH,
+    total_length=STAFF_GRIP_HEIGHT,
+    start_height=3,
+    th1=40,
+    th2=10,
+    w1=70,
+    w2=30){
+    p0 = [od/2, start_height];
+    p1 = [id/2, total_length - min_wall_thickness] + [cos(th2), sin(th2)]*min_wall_thickness;
+    v0 = [cos(90+th1), sin(90+th1)]*w1;
+    v1 = [cos(90+th2), sin(90+th2)]*w2;
+    difference(){
+      union(){
+        rotate_extrude() #polygon(concat(
+            [[id/2, total_length], 
+            [id/2, 0], 
+            [od/2, 0]],
+            [for(i=[0:0.01:1]) hermite(i, p0, p1, v0, v1)],
+            [for(i=[th2:1:90]) [cos(i), sin(i)]*min_wall_thickness + [id/2, total_length-min_wall_thickness]])
+        );
+	zcyl(h=total_length, d=id, anchor=BOTTOM);
+      }
+      zcyl(h=total_length, chamfer=-0.5, d=COREDIMS[1]-0.5, anchor=BOTTOM);
+    }
+}
 
 // uses: $grip_step_size
 // @build components/staff_spacer.stl
@@ -79,5 +110,3 @@ module staff_spacer(
     }
 }
 
-
-staff_grip(od=STAFF_GRIP_OD);
