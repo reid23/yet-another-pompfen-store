@@ -18,8 +18,8 @@ module _spline_cyl(){
     od = $spline_od;
     chamfer_angle = $spline_chamfer_angle;
     difference(){
-        zcyl(h=INCH/2+(od-spline_id)/2, d=od, chamfer1=0.5, anchor=BOTTOM);
-        linear_extrude(height=INCH/2+(od-spline_id)/2) difference(){
+        zcyl(h=INCH/2+(od-spline_id)/2+1, d=od, chamfer1=0.5, anchor=BOTTOM);
+        linear_extrude(height=INCH/2+(od-spline_id)/2+1) difference(){
             circle(d=od+1);
             circle(d=spline_id);
             angular_width = (360/n_splines)/2;
@@ -47,11 +47,6 @@ module _spline_cyl(){
                 ]);
             }
         }
-	
-	up(INCH/2) difference(){
-            zcyl(h=od-spline_id, d=od, anchor=BOTTOM);   
-            zcyl(h=od-spline_id, d=spline_id+1, chamfer=-(od-spline_id)/2, anchor=BOTTOM);
-        }
     }
 }
 
@@ -61,7 +56,7 @@ module blade_m_body(){
         union(){
             _spline_cyl();
             zcyl(h=INCH, d=$spline_id, anchor=BOTTOM);
-	    up(INCH/2 + ($spline_od-$spline_id)/2) zcyl(h=INCH/2-($spline_od-$spline_id)/2, d=$spline_id+1, anchor=BOTTOM);
+	    up(INCH/2 + ($spline_od-$spline_id)/2) zcyl(h=INCH/2-($spline_od-$spline_id)/2, d=$spline_od, chamfer1=1, anchor=BOTTOM);
             up(7) zcyl(h=4, d=$spline_od, chamfer=1.5, anchor=BOTTOM);
             up(21) zcyl(h=4, d=$spline_od+1.5, chamfer=1.5, anchor=BOTTOM);
         }
