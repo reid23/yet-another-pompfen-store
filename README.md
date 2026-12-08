@@ -3,7 +3,18 @@
 Pompfen engineered for robustness, maintainability, accessibility, and
 performance.
 
-![pompfen](docs/pompfen.jpg) ![tip assy](docs/tip_assembly.png)
+<table align="center">
+  <tr>
+    <td width="45%">
+      <img src="docs/pompfen.jpg" alt="staff and qtip with closeups" width="100%" />
+    </td>
+    <td width="55%">
+      <img src="docs/tip_assembly.png" alt="tip assembly diagram" width="100%" />
+      <br />
+      <img src="docs/spline.webp" alt="spline" width="100%" />
+    </td>
+  </tr>
+</table>
 
 > [!IMPORTANT] 
 > This content is licensed under [AGPL v3](LICENSE)[^1] because I want
