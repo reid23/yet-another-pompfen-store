@@ -3,6 +3,8 @@
 Pompfen engineered for robustness, maintainability, accessibility, and
 performance.
 
+![pompfen](docs/pompfen.jpg) ![tip assy](docs/tip_assembly.png)
+
 > [!IMPORTANT] 
 > This content is licensed under [AGPL v3](LICENSE)[^1] because I want
 > to encourage sharing within the community.  I hope that I'm never
